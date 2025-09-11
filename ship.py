@@ -3,10 +3,12 @@ from PIL import ImageDraw
 PINK_COLOR = (246, 71, 255)
 
 class Spaceship:
-    def __init__(self, x:int, y:int, 
+    def __init__(self, name, 
+                 x:int, y:int, 
                  width:int, height:int, 
                  speed:int,
                  color:tuple=PINK_COLOR):
+        self.name = name
         self.x = x
         self.y = y
         self.width = width
