@@ -2,7 +2,7 @@ import random
 
 STAR_COLOR = (255, 255, 255)
 STAR_SIZES = (1, 2, 3)
-STAR_SPEEDS = (1,2, 3)
+STAR_SPEEDS = (1,2, 3, 4)
 
 class Star:
     def __init__(self, center, size, speed, color):
