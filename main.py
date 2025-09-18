@@ -3,11 +3,12 @@ from PIL import Image, ImageDraw
 from star import Star
 from ship import Spaceship
 from rocket import Rocket
+from roundbird import RoundBird
 
 BLACK = (0, 0, 0)
 WIDTH = 720
 HEIGHT = 1280
-NUM_STARS = 50
+NUM_STARS = 70
 MAX_FRAMES = 300
 
 def save_gif(frames_dir, 
@@ -89,8 +90,8 @@ def main(output_dir:str):
         os.makedirs(outdir_dir, exist_ok=True)
 
     # ship = Spaceship("HallShip", WIDTH//2, HEIGHT, 60, 90, 7)
-    ship = Rocket("Atlas", WIDTH//2, HEIGHT, 60, 90, 7, 
-                  color=(71, 138, 255), acc=1)
+    # ship = Rocket("Atlas", WIDTH//2, HEIGHT, 60, 90, 7, color=(71, 138, 255), acc=1)
+    ship = RoundBird("Passarinho", WIDTH//2, HEIGHT, 200, 200, 9)
     # polimorfismo
     frames = generate_animation(ship)
 
