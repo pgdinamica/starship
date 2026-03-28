@@ -6,13 +6,15 @@ import os
 
 class Shield:
     def __init__(self, x:int, y:int, radius:int, 
-                 theta:int, 
+                 theta:int,
+                 speed: int,
                  orbit:int, 
                  color:tuple):
         self._x = x
         self._y = y
         self.radius = radius
         self.theta = theta
+        self.speed = speed
         self.color = color
         self.orbit = orbit
 

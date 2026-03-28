@@ -5,35 +5,13 @@ from ship import Spaceship
 from rocket import Rocket
 from roundbird import RoundBird
 from utils import save_gif
+from shield import Shield
 
 BLACK = (0, 0, 0)
 WIDTH = 720
 HEIGHT = 1280
 NUM_STARS = 70
 MAX_FRAMES = 300
-
-# def save_gif(frames_dir, 
-#             filepath, 
-#             exclude=False,
-#             fps=30):
-#     filelist = sorted([f for f in os.listdir(frames_dir) 
-#                 if f.endswith(('png', 'jpg', 'jpeg'))])
-
-#     frames = [Image.open(os.path.join(frames_dir, name)) 
-#               for name in filelist]
-    
-#     frames[0].save(
-#         filepath,
-#         save_all=True,
-#         append_images=frames[1:],
-#         duration=1/fps,
-#         loop=0  # Loop infinito
-#     )
-#     if exclude:
-#         print("Excluindo frames originais")
-#         for filename in filelist:
-#             os.remove(os.path.join(frames_dir, filename))
-
 
 def is_visible(ship: Spaceship, bounds) -> bool:
     left = ship.x - ship.width//2
@@ -94,7 +72,11 @@ def main(output_dir:str):
 
     # ship = Spaceship("HallShip", WIDTH//2, HEIGHT, 60, 90, 7,
     #                  color = (255, 0, 0))
-    ship = Rocket("Foguete", WIDTH//2, HEIGHT, 60, 90, 7, color=(71, 138, 255), acc=1)
+    circle_shield = Shield(WIDTH//2, HEIGHT, 25, 0, 
+                    7,
+                    90 + 8,
+                    (232, 97, 0))
+    ship = Rocket("Foguete", WIDTH//2, HEIGHT, 60, 90, 7, color=(71, 138, 255), acc=1, shield=circle_shield)
     # ship = RoundBird("Passarinho", WIDTH//2, HEIGHT, 200, 200, 9)
     # polimorfismo
     frames = generate_animation(ship)
