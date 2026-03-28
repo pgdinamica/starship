@@ -4,6 +4,7 @@ from star import Star
 from ship import Spaceship
 from rocket import Rocket
 from roundbird import RoundBird
+from utils import save_gif
 
 BLACK = (0, 0, 0)
 WIDTH = 720
@@ -11,26 +12,27 @@ HEIGHT = 1280
 NUM_STARS = 70
 MAX_FRAMES = 300
 
-def save_gif(frames_dir, 
-            filepath, 
-            exclude=False,
-            fps=30):
-    filelist = sorted([f for f in os.listdir(frames_dir) 
-                if f.endswith(('png', 'jpg', 'jpeg'))])
+# def save_gif(frames_dir, 
+#             filepath, 
+#             exclude=False,
+#             fps=30):
+#     filelist = sorted([f for f in os.listdir(frames_dir) 
+#                 if f.endswith(('png', 'jpg', 'jpeg'))])
 
-    frames = [Image.open(os.path.join(frames_dir, name)) 
-              for name in filelist]
-    frames[0].save(
-        filepath,
-        save_all=True,
-        append_images=frames[1:],
-        duration=1/fps,
-        loop=0  # Loop infinito
-    )
-    if exclude:
-        print("Excluindo frames originais")
-        for filename in filelist:
-            os.remove(os.path.join(frames_dir, filename))
+#     frames = [Image.open(os.path.join(frames_dir, name)) 
+#               for name in filelist]
+    
+#     frames[0].save(
+#         filepath,
+#         save_all=True,
+#         append_images=frames[1:],
+#         duration=1/fps,
+#         loop=0  # Loop infinito
+#     )
+#     if exclude:
+#         print("Excluindo frames originais")
+#         for filename in filelist:
+#             os.remove(os.path.join(frames_dir, filename))
 
 
 def is_visible(ship: Spaceship, bounds) -> bool:
@@ -64,7 +66,8 @@ def generate_animation(ship: Spaceship, idle_duration_frames=90):
         
         if animation == 'intro':
             ship.update_intro(bounds)
-            if (ship.y - ship.idle_target(bounds)[1]) < ship.idle_range:
+            # TODO: resolver esta gambiarra. Estado da nave está exposto
+            if (ship.y - ship._idle_target(bounds)[1]) < ship._idle_range:
                 animation = 'idle'
                 print("Mudando para animação de repouso")
         elif animation == 'idle':
@@ -89,9 +92,10 @@ def main(output_dir:str):
     if not os.path.exists(outdir_dir):
         os.makedirs(outdir_dir, exist_ok=True)
 
-    # ship = Spaceship("HallShip", WIDTH//2, HEIGHT, 60, 90, 7)
-    # ship = Rocket("Atlas", WIDTH//2, HEIGHT, 60, 90, 7, color=(71, 138, 255), acc=1)
-    ship = RoundBird("Passarinho", WIDTH//2, HEIGHT, 200, 200, 9)
+    # ship = Spaceship("HallShip", WIDTH//2, HEIGHT, 60, 90, 7,
+    #                  color = (255, 0, 0))
+    ship = Rocket("Foguete", WIDTH//2, HEIGHT, 60, 90, 7, color=(71, 138, 255), acc=1)
+    # ship = RoundBird("Passarinho", WIDTH//2, HEIGHT, 200, 200, 9)
     # polimorfismo
     frames = generate_animation(ship)
 
